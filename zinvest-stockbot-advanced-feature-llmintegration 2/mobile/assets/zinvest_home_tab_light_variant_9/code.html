@@ -1,0 +1,223 @@
+<!DOCTYPE html>
+<html lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>ZINVEST Home</title>
+<link href="https://fonts.googleapis.com" rel="preconnect"/>
+<link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;700;900&amp;display=swap" rel="stylesheet"/>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined" rel="stylesheet"/>
+<script>
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    colors: {
+                        "primary": "#06f9f9",
+                        "background-light": "#f5f8f8",
+                        "background-dark": "#0f2323",
+                    },
+                    fontFamily: {
+                        "display": ["Inter"]
+                    },
+                    borderRadius: { "DEFAULT": "0.5rem", "lg": "1rem", "xl": "1.5rem", "full": "9999px" },
+                },
+            },
+        }
+    </script>
+<style>
+        .no-scrollbar::-webkit-scrollbar {
+            display: none;
+        }
+        .no-scrollbar {
+            -ms-overflow-style: none;
+            scrollbar-width: none;
+        }
+        .carousel-container {
+            scroll-snap-type: x mandatory;
+        }
+        .carousel-item {
+            scroll-snap-align: center;
+        }
+        .pagination-dot {
+            width: 8px;
+            height: 8px;
+            border-radius: 9999px;
+            background-color: #d1d5db;transition: background-color 0.3s;
+        }
+        .pagination-dot.active {
+            background-color: #06f9f9;}
+    </style>
+<style>
+    body {
+      min-height: max(884px, 100dvh);
+    }
+  </style>
+  </head>
+<body class="bg-background-light dark:bg-background-dark font-display">
+<div class="relative flex flex-col h-screen">
+<div class="flex-grow overflow-y-auto pb-24">
+<header class="p-4 flex items-center justify-between">
+<div class="flex items-center gap-3">
+<div class="w-12 h-12 rounded-full bg-cover bg-center" style='background-image: url("https://lh3.googleusercontent.com/aida-public/AB6AXuDgSqbvGWnM_V1mhs3DtXFY5_bzZeiO4xdGy3eaHUIPMtw5-9dMpPUo_NJW6Lz-eeh-ZEdI9zp-bWwfQtQygHavl43rfVwTlSubD6XgHzlEyBs0HpVMH0WxIxP3epk2NrAza0p3FE1wh-5jtDjH4jW9pYEIZQRDMHxU4TgsWm-WjO0iJ-2A8elzDODzflr9k3GTGpEj7iiWIBjP9MZ1BOSSUCmpdbf8GKSUo6GaM8_7nwsUTeu5ENtYxYE2S9eKwvKpKEsZA1eXdk2m");'></div>
+<h1 class="text-2xl font-bold text-black dark:text-white">Hey Abhijeet 👋</h1>
+</div>
+<button class="text-black dark:text-white">
+<svg fill="currentColor" height="24px" viewBox="0 0 256 256" width="24px" xmlns="http://www.w3.org/2000/svg">
+<path d="M221.8,175.94C216.25,166.38,208,139.33,208,104a80,80,0,1,0-160,0c0,35.34-8.26,62.38-13.81,71.94A16,16,0,0,0,48,200H88.81a40,40,0,0,0,78.38,0H208a16,16,0,0,0,13.8-24.06ZM128,216a24,24,0,0,1-22.62-16h45.24A24,24,0,0,1,128,216ZM48,184c7.7-13.24,16-43.92,16-80a64,64,0,1,1,128,0c0,36.05,8.28,66.73,16,80Z"></path>
+</svg>
+</button>
+</header>
+<main class="px-4">
+<section class="bg-primary/10 dark:bg-primary/20 rounded-xl p-4 flex justify-between items-center mb-6 shadow-soft">
+<div class="flex flex-col">
+<span class="text-sm text-black/60 dark:text-white/60">Portfolio Value</span>
+<span class="text-2xl font-bold text-black dark:text-white">₹1,23,456</span>
+<span class="text-xs text-black/60 dark:text-white/60 mt-1">Invested · Current · P&amp;L · XIRR</span>
+</div>
+<div>
+<svg class="w-16 h-8 text-primary" fill="none" viewBox="0 0 100 30" xmlns="http://www.w3.org/2000/svg">
+<path d="M2 20C10.5 5 15.5 2 25 10C34.5 18 40 25 50 20C60 15 65 2 75 5C85 8 90.5 18 98 15" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"></path>
+</svg>
+</div>
+</section>
+<section class="mb-6">
+<h2 class="text-lg font-bold text-black dark:text-white mb-3">Product Tiles</h2>
+<div class="relative">
+<div class="flex overflow-x-auto gap-4 no-scrollbar pb-4 carousel-container" id="product-carousel">
+<a class="flex-shrink-0 w-[80%] carousel-item" href="#">
+<div class="bg-yellow-100 dark:bg-yellow-900/50 rounded-xl p-4 flex flex-col justify-between h-full">
+<div class="flex items-center gap-4 mb-3">
+<div class="bg-yellow-400 p-2 rounded-full">
+<span class="material-symbols-outlined text-yellow-900">savings</span>
+</div>
+<h3 class="text-lg font-bold text-yellow-900 dark:text-yellow-200">Digital Gold &amp; Silver</h3>
+</div>
+<p class="text-sm text-yellow-800 dark:text-yellow-300 mb-4 flex-grow">Your shiny new way to save &amp; grow wealth.</p>
+<button class="bg-yellow-400 text-yellow-900 font-bold py-2 px-4 rounded-lg text-sm w-full">Explore</button>
+</div>
+</a>
+<a class="flex-shrink-0 w-[80%] carousel-item" href="#">
+<div class="bg-blue-100 dark:bg-blue-900/50 rounded-xl p-4 flex flex-col justify-between h-full">
+<div class="flex items-center gap-4 mb-3">
+<div class="bg-blue-400 p-2 rounded-full">
+<span class="material-symbols-outlined text-blue-900">lock_clock</span>
+</div>
+<h3 class="text-lg font-bold text-blue-900 dark:text-blue-200">Fixed Deposits</h3>
+</div>
+<p class="text-sm text-blue-800 dark:text-blue-300 mb-4 flex-grow">Lock in high returns, hassle-free.</p>
+<button class="bg-blue-400 text-blue-900 font-bold py-2 px-4 rounded-lg text-sm w-full">Explore</button>
+</div>
+</a>
+<a class="flex-shrink-0 w-[80%] carousel-item" href="#">
+<div class="bg-purple-100 dark:bg-purple-900/50 rounded-xl p-4 flex flex-col justify-between h-full">
+<div class="flex items-center gap-4 mb-3">
+<div class="bg-purple-400 p-2 rounded-full">
+<span class="material-symbols-outlined text-purple-900">trending_up</span>
+</div>
+<h3 class="text-lg font-bold text-purple-900 dark:text-purple-200">Mutual Funds</h3>
+</div>
+<p class="text-sm text-purple-800 dark:text-purple-300 mb-4 flex-grow">Your journey to financial freedom starts here.</p>
+<button class="bg-purple-400 text-purple-900 font-bold py-2 px-4 rounded-lg text-sm w-full">Explore</button>
+</div>
+</a>
+</div>
+<div class="flex justify-center gap-2 mt-2" id="carousel-pagination">
+</div>
+</div>
+</section>
+<section class="mb-6">
+<h2 class="text-lg font-bold text-black dark:text-white mb-3">Rate Trends</h2>
+<div class="flex overflow-x-auto gap-4 no-scrollbar pb-2">
+<div class="flex-shrink-0 w-40 text-center">
+<div class="w-40 h-40 rounded-xl bg-cover bg-center mb-2" style='background-image: url("https://lh3.googleusercontent.com/aida-public/AB6AXuDjVGMuna9gHL3ExP6AIWbrWWYK-J8EKblwxiCLuQ76L_hLQguoC2qMGd7gnYVFP3ej6-dTFWmxIrd8vI7TXWAsMWIywNDx0xB02_C3kSPrhhuOrGtN7HaYLwaZcKHcIYM3QKfv9YS5kwg84kcYdkdj_VkYOu8z8Kc9vUBy2FrB2rCgO6mAWy1XnJi350ksQp-FI_-Soh1__lkMF_WMXSMwfre7L8GC2AkWF-yE0XimOPZvMhHU2ASTqyWC_EurJHCqC9eMJJI2Ywud");'></div>
+<p class="text-base font-medium text-black dark:text-white">Stocks</p>
+</div>
+<div class="flex-shrink-0 w-40 text-center">
+<div class="w-40 h-40 rounded-xl bg-cover bg-center mb-2" style='background-image: url("https://lh3.googleusercontent.com/aida-public/AB6AXuDpE2ZAq-ADRmgILjWhCBdnSEWbVdFiRMX2wc0JVlx2XXOJiEiPquZ8NZVG8CLPVw_bjY9O9f3_pmvT82jFZLmOUOs7WGLTBvZvRCSZ4aOMmJE8L2xCX43h3su3bweLgMkg6ADMqZtUvdtI7zaQdoR3txrYLTkU2j72sovG51LFwNwZWJxUNsY-IDn6VgxfXBRbksLVEzHcxN3nByjFOumm8Zv-aqKdI5-1KZqEyGLYSmBThzZWI8BcVy9hzxrbYXvefqEwbhFPdyYf");'></div>
+<p class="text-base font-medium text-black dark:text-white">Mutual Funds</p>
+</div>
+<div class="flex-shrink-0 w-40 text-center">
+<div class="w-40 h-40 rounded-xl bg-cover bg-center mb-2" style='background-image: url("https://lh3.googleusercontent.com/aida-public/AB6AXuCpaiCqlEI0vIdcOCxG7_LC-hDXz2NRFOVkNYVjQAcFzFLW-EPX_aU24pE1nAgmFF6qSCq7tLN3nNfjTxA5eRREqpClWCg_MxGxc045pNsk4CoRRZ5sr7XYKGrAIdc5wb2ij-6z9V2msUF_aWsQ6LsZfFLJtIbzlWJN3FVaC8Gu9V7NqwkS35B7NB4K5BHOZr44xyJob2Aem0E09hVvt61VyipAbJRtxPC9bVP_l7cTN8GtaF92lntonAvPEYA2b3nRO1flnjFPYYoX");'></div>
+<p class="text-base font-medium text-black dark:text-white">Fixed Deposit</p>
+</div>
+</div>
+</section>
+<section>
+<h2 class="text-lg font-bold text-black dark:text-white mb-3">SIP Motivator</h2>
+<div class="space-y-4">
+<div class="bg-primary/10 dark:bg-primary/20 rounded-xl p-4 flex items-center gap-4">
+<div class="flex-1">
+<p class="text-xs font-medium uppercase text-primary">SIP</p>
+<p class="font-bold text-black dark:text-white">Start your first SIP</p>
+<p class="text-sm text-black/60 dark:text-white/60 mb-3">Invest regularly in top mutual funds</p>
+<button class="bg-primary text-black font-bold py-2 px-4 rounded-lg text-sm">Start SIP</button>
+</div>
+<div class="w-24 h-24 rounded-lg bg-cover bg-center flex-shrink-0" style='background-image: url("https://lh3.googleusercontent.com/aida-public/AB6AXuC7VNbdrvAdzy9C5DNbqHNDF1KT0c3QWvEn5eYSAIUwcKKG9fy4Pa3djuOLF5m7Y2N_k1AkhnTeg2jCyJyTWAMDA1xMAYlHIbwQ5QJIaKBN8j8fZWIsH2MQlz6fde93bCjA1YfTKtQpYUVuCSgv8Zg665rKew29KsoOwJXU3KXOZnUNXBpjVhv3MDpWPEYL-B2sAgzhlJmvQBtBQlzGgMAT6j00NufpPUQEQSFpnrrxKV_UrL1zXHbsBORsebdivXZSCqKS7wjxMIT1");'></div>
+</div>
+<div class="bg-primary/10 dark:bg-primary/20 rounded-xl p-4 flex items-center gap-4">
+<div class="flex-1">
+<p class="text-xs font-medium uppercase text-primary">SIP</p>
+<p class="font-bold text-black dark:text-white">Boost your investments</p>
+<p class="text-sm text-black/60 dark:text-white/60 mb-3">Top-up your existing SIPs easily</p>
+<button class="bg-primary text-black font-bold py-2 px-4 rounded-lg text-sm">Top-up SIP</button>
+</div>
+<div class="w-24 h-24 rounded-lg bg-cover bg-center flex-shrink-0" style='background-image: url("https://lh3.googleusercontent.com/aida-public/AB6AXuD1SDYWzdu7RpaHlmoE-nHCrZ6CT8Ul3G6TuGcJyze8BfJ5_kLGo_9Oqrhx9HZlgB59MT5vB1VN1Yux2Jg_i8oeg8fN9sbh8o9VMajNRvXwveYx6vLwbtDY2rQpeaWswKjMvFfklfwUNXgwh0w3isR7ffczYdvFs_AW1ja0GgTnsJCT5oa2BfosJU6c6wQrMLy92xRlh2Y1RLBAVkk__ZBm5xxKNhDlDO_I7iA9rYrvgr4jbKgEjetbfVP0oiU_artcwMP3CY_7Kk9A");'></div>
+</div>
+</div>
+</section>
+</main>
+</div>
+<footer class="absolute bottom-0 left-0 right-0 bg-background-light/80 dark:bg-background-dark/80 backdrop-blur-sm border-t border-primary/20">
+<nav class="flex justify-around items-center px-2 pt-2 pb-4">
+<a class="flex flex-col items-center gap-1 text-primary w-1/5" href="#">
+<svg fill="currentColor" height="24" viewBox="0 0 256 256" width="24" xmlns="http://www.w3.org/2000/svg"><path d="M224,115.55V208a16,16,0,0,1-16,16H168a16,16,0,0,1-16-16V168a8,8,0,0,0-8-8H112a8,8,0,0,0-8,8v40a16,16,0,0,1-16,16H48a16,16,0,0,1-16-16V115.55a16,16,0,0,1,5.17-11.78l80-75.48.11-.11a16,16,0,0,1,21.53,0l.11.11,80,75.48A16,16,0,0,1,224,115.55Z"></path></svg>
+<span class="text-xs font-medium">Home</span>
+</a>
+<a class="flex flex-col items-center gap-1 text-black/60 dark:text-white/60 w-1/5" href="#">
+<svg fill="currentColor" height="24" viewBox="0 0 256 256" width="24" xmlns="http://www.w3.org/2000/svg"><path d="M232,208a8,8,0,0,1-8,8H32a8,8,0,0,1-8-8V48a8,8,0,0,1,16,0v94.37L90.73,98a8,8,0,0,1,10.07-.38l58.81,44.11L218.73,90a8,8,0,1,1,10.54,12l-64,56a8,8,0,0,1-10.07.38L96.39,114.29,40,163.63V200H224A8,8,0,0,1,232,208Z"></path></svg>
+<span class="text-xs font-medium">Invest</span>
+</a>
+<a class="flex flex-col items-center gap-1 text-black/60 dark:text-white/60 w-1/5" href="#">
+<svg fill="currentColor" height="24" viewBox="0 0 256 256" width="24" xmlns="http://www.w3.org/2000/svg"><path d="M216,56H176V48a24,24,0,0,0-24-24H104A24,24,0,0,0,80,48v8H40A16,16,0,0,0,24,72V200a16,16,0,0,0,16,16H216a16,16,0,0,0,16-16V72A16,16,0,0,0,216,56ZM96,48a8,8,0,0,1,8-8h48a8,8,0,0,1,8,8v8H96ZM216,72v41.61A184,184,0,0,1,128,136a184.07,184.07,0,0,1-88-22.38V72Zm0,128H40V131.64A200.19,200.19,0,0,0,128,152a200.25,200.25,0,0,0,88-20.37V200ZM104,112a8,8,0,0,1,8-8h32a8,8,0,0,1,0,16H112A8,8,0,0,1,104,112Z"></path></svg>
+<span class="text-xs font-medium">Portfolio</span>
+</a>
+<a class="flex flex-col items-center gap-1 text-black/60 dark:text-white/60 w-1/5" href="#">
+<svg fill="currentColor" height="24" viewBox="0 0 256 256" width="24" xmlns="http://www.w3.org/2000/svg"><path d="M229.66,218.34l-50.07-50.06a88.11,88.11,0,1,0-11.31,11.31l50.06,50.07a8,8,0,0,0,11.32-11.32ZM40,112a72,72,0,1,1,72,72A72.08,72.08,0,0,1,40,112Z"></path></svg>
+<span class="text-xs font-medium">Discover</span>
+</a>
+<a class="flex flex-col items-center gap-1 text-black/60 dark:text-white/60 w-1/5" href="#">
+<svg fill="currentColor" height="24" viewBox="0 0 256 256" width="24" xmlns="http://www.w3.org/2000/svg"><path d="M230.92,212c-15.23-26.33-38.7-45.21-66.09-54.16a72,72,0,1,0-73.66,0C63.78,166.78,40.31,185.66,25.08,212a8,8,0,1,0,13.85,8c18.84-32.56,52.14-52,89.07-52s70.23,19.44,89.07,52a8,8,0,1,0,13.85-8ZM72,96a56,56,0,1,1,56,56A56.06,56.06,0,0,1,72,96Z"></path></svg>
+<span class="text-xs font-medium">Profile</span>
+</a>
+</nav>
+</footer>
+</div>
+<script>
+    const carousel = document.getElementById('product-carousel');
+    const pagination = document.getElementById('carousel-pagination');
+    const items = carousel.querySelectorAll('.carousel-item');
+    const numItems = items.length;
+    for (let i = 0; i < numItems; i++) {
+        const dot = document.createElement('div');
+        dot.classList.add('pagination-dot');
+        pagination.appendChild(dot);
+    }
+    const dots = pagination.querySelectorAll('.pagination-dot');
+    dots[0].classList.add('active');
+    let observer = new IntersectionObserver((entries) => {
+        entries.forEach(entry => {
+            if (entry.isIntersecting) {
+                const index = Array.from(items).indexOf(entry.target);
+                dots.forEach(dot => dot.classList.remove('active'));
+                dots[index].classList.add('active');
+            }
+        });
+    }, { root: carousel, threshold: 0.5 });
+    items.forEach(item => {
+        observer.observe(item);
+    });
+</script>
+
+</body></html>

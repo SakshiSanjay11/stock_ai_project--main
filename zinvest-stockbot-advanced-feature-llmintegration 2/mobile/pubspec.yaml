@@ -1,0 +1,74 @@
+name: mobile
+description: Zinvest Mobile App
+
+environment:
+  sdk: '>=3.0.0 <4.0.0'
+
+dependencies:
+  flutter:
+    sdk: flutter
+  flutter_riverpod: ^2.4.0  # or latest version
+
+  http: ^1.2.1
+  webview_flutter: ^4.9.0
+  webview_flutter_web: ^0.2.3+4
+  flutter_html: ^3.0.0  # For rendering HTML on Web + Mobile
+
+
+flutter:
+  uses-material-design: true
+  assets:
+    # Dark variants
+    - assets/zinvest_home_tab_dark_variant_1/code.html
+    - assets/zinvest_home_tab_dark_variant_1/screen.png
+    - assets/zinvest_home_tab_dark_variant_2/code.html
+    - assets/zinvest_home_tab_dark_variant_2/screen.png
+    - assets/zinvest_home_tab_dark_variant_3/code.html
+    - assets/zinvest_home_tab_dark_variant_3/screen.png
+    - assets/zinvest_home_tab_dark_variant_4/code.html
+    - assets/zinvest_home_tab_dark_variant_4/screen.png
+    - assets/zinvest_home_tab_dark_variant_5/code.html
+    - assets/zinvest_home_tab_dark_variant_5/screen.png   # Added image explicitly
+    - assets/zinvest_home_tab_dark_variant_6/code.html
+    - assets/zinvest_home_tab_dark_variant_6/screen.png
+    - assets/zinvest_home_tab_dark_variant_7/code.html
+    - assets/zinvest_home_tab_dark_variant_7/screen.png
+    - assets/zinvest_home_tab_dark_variant_8/code.html
+    - assets/zinvest_home_tab_dark_variant_8/screen.png
+    - assets/zinvest_home_tab_dark_variant_9/code.html
+    - assets/zinvest_home_tab_dark_variant_9/screen.png
+    # Light variants
+    - assets/zinvest_home_tab_light_variant_1/code.html
+    - assets/zinvest_home_tab_light_variant_1/screen.png
+    - assets/zinvest_home_tab_light_variant_2/code.html
+    - assets/zinvest_home_tab_light_variant_2/screen.png
+    - assets/zinvest_home_tab_light_variant_3/code.html
+    - assets/zinvest_home_tab_light_variant_3/screen.png
+    - assets/zinvest_home_tab_light_variant_4/code.html
+    - assets/zinvest_home_tab_light_variant_4/screen.png
+    - assets/zinvest_home_tab_light_variant_5/code.html
+    - assets/zinvest_home_tab_light_variant_5/screen.png
+    - assets/zinvest_home_tab_light_variant_6/code.html
+    - assets/zinvest_home_tab_light_variant_6/screen.png
+    - assets/zinvest_home_tab_light_variant_7/code.html
+    - assets/zinvest_home_tab_light_variant_7/screen.png
+    - assets/zinvest_home_tab_light_variant_8/code.html
+    - assets/zinvest_home_tab_light_variant_8/screen.png
+    - assets/zinvest_home_tab_light_variant_9/code.html
+    - assets/zinvest_home_tab_light_variant_9/screen.png
+    - assets/zinvest_home_tab_light_variant_10/code.html
+    - assets/zinvest_home_tab_light_variant_10/screen.png
+    - assets/zinvest_home_tab_light_variant_11/code.html
+    - assets/zinvest_home_tab_light_variant_11/screen.png
+    # Loading / error / empty state
+    - assets/zinvest_home_tab_dark_-_loading/screen.png
+    - assets/zinvest_home_tab_dark_-_error_state/screen.png
+    - assets/zinvest_home_tab_dark_-_empty_state/screen.png
+    - assets/zinvest_home_tab_light_-_loading/screen.png
+    - assets/zinvest_home_tab_light_-_error_state/screen.png
+    - assets/zinvest_home_tab_light_-_empty_state/screen.png
+
+
+
+
+

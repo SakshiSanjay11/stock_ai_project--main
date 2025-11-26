@@ -1,0 +1,114 @@
+<!DOCTYPE html>
+<html class="dark" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Stitch Design</title>
+<link href="data:image/x-icon;base64," rel="icon" type="image/x-icon"/>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com" rel="preconnect"/>
+<link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;700;900&amp;display=swap" rel="stylesheet"/>
+<script>
+      tailwind.config = {
+        darkMode: "class",
+        theme: {
+          extend: {
+            colors: {
+              primary: "#06f9f9",
+              "background-light": "#f5f8f8",
+              "background-dark": "#0f2323",
+            },
+            fontFamily: {
+              display: ["Inter"],
+            },
+            borderRadius: {
+              DEFAULT: "1rem",
+              lg: "2rem",
+              xl: "3rem",
+              full: "9999px",
+            },
+          },
+        },
+      };
+    </script>
+<style>
+      .material-symbols-outlined {
+        font-variation-settings: "FILL" 0, "wght" 400, "GRAD" 0, "opsz" 24;
+      }
+    </style>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined" rel="stylesheet"/>
+<style>
+    body {
+      min-height: max(884px, 100dvh);
+    }
+  </style>
+  </head>
+<body class="bg-background-light dark:bg-background-dark font-display text-white">
+<div class="relative flex h-auto min-h-screen w-full flex-col justify-between overflow-x-hidden">
+<div class="flex-grow">
+<header class="sticky top-0 z-10 flex items-center justify-between bg-background-light/80 px-4 py-3 backdrop-blur-sm dark:bg-background-dark/80">
+<div class="w-12"></div>
+<h1 class="flex-1 text-center text-lg font-bold text-black dark:text-white">Home</h1>
+<div class="flex w-12 items-center justify-end">
+<button class="flex h-12 w-12 cursor-pointer items-center justify-center rounded-full text-black transition-colors hover:bg-primary/20 dark:text-white">
+<span class="material-symbols-outlined"> settings </span>
+</button>
+</div>
+</header>
+<main class="p-4">
+<h2 class="px-4 pb-3 pt-5 text-2xl font-bold text-black dark:text-white">Learn</h2>
+<div class="space-y-4">
+<div class="flex items-stretch justify-between gap-4 rounded-lg bg-white/5 p-4 dark:bg-black/10">
+<div class="flex flex-[2_2_0px] flex-col gap-1.5">
+<p class="text-sm font-medium text-primary">Investing 101</p>
+<p class="text-base font-bold text-black dark:text-white">What is investing?</p>
+<p class="text-sm text-black/60 dark:text-white/60">Learn the basics of investing and how it can help you grow your wealth.</p>
+</div>
+<div class="flex-1 rounded-lg bg-cover bg-center" style='background-image: url("https://lh3.googleusercontent.com/aida-public/AB6AXuAMwvSw9wGds_bK2jmeBgAYva45FEQt5UTo7NM_PaMJSs3i2wLqu4qKjIaUBs9_dy6pjOibMEofqVhRZCEWKWb926cCrbrECRxhnCIGkRCGFr_OeyWQ5r3gWxhdWGXZF3i4SJY-DaiaJ6bWUay47unyN6wSF0JxqM16-eY_it7nCXm5FY2bRieMOgDGGOd0cmJnHz9ZqZXKkJ7uH4nI6aqDf5bYKGg1hqPADp4Zam5N61mkKiZoM2luhstl9YmpMKvJa09V6Xo-dJTI");'></div>
+</div>
+<div class="flex items-stretch justify-between gap-4 rounded-lg bg-white/5 p-4 dark:bg-black/10">
+<div class="flex flex-[2_2_0px] flex-col gap-1.5">
+<p class="text-sm font-medium text-primary">Stocks</p>
+<p class="text-base font-bold text-black dark:text-white">What are stocks?</p>
+<p class="text-sm text-black/60 dark:text-white/60">Understand what stocks are and how they work in the financial markets.</p>
+</div>
+<div class="flex-1 rounded-lg bg-cover bg-center" style='background-image: url("https://lh3.googleusercontent.com/aida-public/AB6AXuDT-VfpMKCenpcEnNUZjpQSPglmnZ4_Zblj5zsHyuMy78Ld7tuyFMlFTjUpZxJaODuBBXjzLykGx74HFgBtdVGl1BJUiwbpIc5kvIQj02uQu8e5KE4yNTeNE30zS1ASExq2H1usK_lbX9wSlcV_w8eC9RiFyt7qtWw80ZPG2M9Wtkm7hCmEbSJ9CBbx0w6_JeF1Fn_b8-kz11bFFdnlcaej_4JgxSNLcHAgGZ4Mui7diCA4w35NYdwftqv1t8FrI6I1NwgQUCqZn8eP");'></div>
+</div>
+<div class="flex items-stretch justify-between gap-4 rounded-lg bg-white/5 p-4 dark:bg-black/10">
+<div class="flex flex-[2_2_0px] flex-col gap-1.5">
+<p class="text-sm font-medium text-primary">Mutual Funds</p>
+<p class="text-base font-bold text-black dark:text-white">What are mutual funds?</p>
+<p class="text-sm text-black/60 dark:text-white/60">Discover mutual funds and how they can diversify your investment portfolio.</p>
+</div>
+<div class="flex-1 rounded-lg bg-cover bg-center" style='background-image: url("https://lh3.googleusercontent.com/aida-public/AB6AXuBdWu_-l7Vrv3TgjbkZc3_7rnYTA1CNFX4OWFE1I9nU1V8SZPH4eRS0AyS54S3eVXt4RjAgqm8vXw_1c-RTE0NT1oYnqIAHqzaQzIuGI9mokYVBwitUBK8LDL2LGQqp_bmrNgunTOQ-SCwNq68eUEOSF4Tz6I9GivDmwFnTE6WM2DDsfwTJup7L8XGCbEnUUlni-2Ls4SUPxDre6jpdykzK8IM4LRdmSf_d8Nk7wgqjgfz7shQKQ30rEShGC-6eyTIK8jDphQFq3qwx");'></div>
+</div>
+</div>
+</main>
+</div>
+<footer class="sticky bottom-0 border-t border-black/10 bg-background-light/80 pb-3 pt-2 backdrop-blur-sm dark:border-white/10 dark:bg-background-dark/80">
+<nav class="flex justify-around">
+<a class="flex flex-1 flex-col items-center justify-end gap-1 text-primary" href="#">
+<span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 1"> home </span>
+<p class="text-xs font-medium">Home</p>
+</a>
+<a class="flex flex-1 flex-col items-center justify-end gap-1 text-black/60 transition-colors hover:text-primary dark:text-white/60 dark:hover:text-primary" href="#">
+<span class="material-symbols-outlined"> show_chart </span>
+<p class="text-xs font-medium">Portfolio</p>
+</a>
+<a class="flex flex-1 flex-col items-center justify-end gap-1 text-black/60 transition-colors hover:text-primary dark:text-white/60 dark:hover:text-primary" href="#">
+<span class="material-symbols-outlined"> groups </span>
+<p class="text-xs font-medium">Social</p>
+</a>
+<a class="flex flex-1 flex-col items-center justify-end gap-1 text-black/60 transition-colors hover:text-primary dark:text-white/60 dark:hover:text-primary" href="#">
+<span class="material-symbols-outlined"> chat_bubble </span>
+<p class="text-xs font-medium">Chat</p>
+</a>
+<a class="flex flex-1 flex-col items-center justify-end gap-1 text-black/60 transition-colors hover:text-primary dark:text-white/60 dark:hover:text-primary" href="#">
+<span class="material-symbols-outlined"> person </span>
+<p class="text-xs font-medium">Profile</p>
+</a>
+</nav>
+</footer>
+</div>
+
+</body></html>

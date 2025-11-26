@@ -1,0 +1,463 @@
+<!DOCTYPE html>
+<html lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>ZINVEST Home</title>
+<link href="https://fonts.googleapis.com" rel="preconnect"/>
+<link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;700;900&amp;display=swap" rel="stylesheet"/>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined" rel="stylesheet"/>
+<script>
+    tailwind.config = {
+      darkMode: "class",
+      theme: {
+        extend: {
+          colors: {
+            "primary": "#06f9f9",
+            "background-light": "#f5f8f8",
+            "background-dark": "#0f2323",
+          },
+          fontFamily: {
+            "display": ["Inter"]
+          },
+          borderRadius: {
+            "DEFAULT": "0.5rem",
+            "lg": "1rem",
+            "xl": "1.5rem",
+            "full": "9999px"
+          },
+        },
+      },
+    }
+  </script>
+<style>
+    .no-scrollbar::-webkit-scrollbar {
+      display: none;
+    }
+    .no-scrollbar {
+      -ms-overflow-style: none;
+      scrollbar-width: none;
+    }
+    .carousel-container {
+      scroll-snap-type: x mandatory;
+    }
+    .carousel-item {
+      scroll-snap-align: start;
+    }
+    .pagination-dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 9999px;
+      background-color: #d1d5db;
+      transition: background-color 0.3s;
+    }
+    .pagination-dot.active {
+      background-color: #06f9f9;
+    }
+    input[type=range]::-webkit-slider-thumb {
+      -webkit-appearance: none;
+      height: 16px;
+      width: 16px;
+      border-radius: 9999px;
+      background: #06f9f9;
+      cursor: pointer;
+      margin-top: -6px;
+    }
+    input[type=range]::-moz-range-thumb {
+      height: 16px;
+      width: 16px;
+      border-radius: 9999px;
+      background: #06f9f9;
+      cursor: pointer;
+    }
+  </style>
+<style>
+    body {
+      min-height: max(884px, 100dvh);
+    }
+  </style>
+<style>
+    body {
+      min-height: max(884px, 100dvh);
+    }
+  </style>
+<style>
+    body {
+      min-height: max(884px, 100dvh);
+    }
+  </style>
+  </head>
+<body class="bg-background-light dark:bg-background-dark font-display">
+<div class="relative flex flex-col h-screen">
+<div class="flex-grow overflow-y-auto pb-24">
+<header class="p-4 flex items-center justify-between">
+<div class="flex items-center gap-3">
+<div class="w-12 h-12 rounded-full bg-cover bg-center" style='background-image: url("https://lh3.googleusercontent.com/aida-public/AB6AXuDgSqbvGWnM_V1mhs3DtXFY5_bzZeiO4xdGy3eaHUIPMtw5-9dMpPUo_NJW6Lz-eeh-ZEdI9zp-bWwfQtQygHavl43rfVwTlSubD6XgHzlEyBs0HpVMH0WxIxP3epk2NrAza0p3FE1wh-5jtDjH4jW9pYEIZQRDMHxU4TgsWm-WjO0iJ-2A8elzDODzflr9k3GTGpEj7iiWIBjP9MZ1BOSSUCmpdbf8GKSUo6GaM8_7nwsUTeu5ENtYxYE2S9eKwvKpKEsZA1eXdk2m");'></div>
+<h1 class="text-2xl font-bold text-black dark:text-white">Hey Abhijeet 👋</h1>
+</div>
+<button class="text-black dark:text-white">
+<svg fill="currentColor" height="24px" viewBox="0 0 256 256" width="24px" xmlns="http://www.w3.org/2000/svg">
+<path d="M221.8,175.94C216.25,166.38,208,139.33,208,104a80,80,0,1,0-160,0c0,35.34-8.26,62.38-13.81,71.94A16,16,0,0,0,48,200H88.81a40,40,0,0,0,78.38,0H208a16,16,0,0,0,13.8-24.06ZM128,216a24,24,0,0,1-22.62-16h45.24A24,24,0,0,1,128,216ZM48,184c7.7-13.24,16-43.92,16-80a64,64,0,1,1,128,0c0,36.05,8.28,66.73,16,80Z"></path>
+</svg>
+</button>
+</header>
+<main class="px-4">
+<section class="bg-primary/10 dark:bg-primary/20 rounded-xl p-4 flex justify-between items-center mb-6 shadow-soft">
+<div class="flex flex-col">
+<span class="text-sm text-black/60 dark:text-white/60">Portfolio Value</span>
+<span class="text-2xl font-bold text-black dark:text-white">₹1,23,456</span>
+<span class="text-xs text-black/60 dark:text-white/60 mt-1">Invested · Current · P&amp;L · XIRR</span>
+</div>
+<div>
+<svg class="w-16 h-8 text-primary" fill="none" viewBox="0 0 100 30" xmlns="http://www.w3.org/2000/svg">
+<path d="M2 20C10.5 5 15.5 2 25 10C34.5 18 40 25 50 20C60 15 65 2 75 5C85 8 90.5 18 98 15" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"></path>
+</svg>
+</div>
+</section>
+<section class="mb-6">
+<h2 class="text-lg font-bold text-black dark:text-white mb-3">Upcoming</h2>
+<div class="flex overflow-x-auto gap-3 no-scrollbar pb-2">
+<a class="flex-shrink-0 w-auto bg-gray-100 dark:bg-gray-800 rounded-lg p-3 flex items-center gap-3 shadow-sm hover:shadow-md transition-shadow" href="#">
+<div class="bg-primary/20 p-2 rounded-full">
+<span class="material-symbols-outlined text-primary">calendar_today</span>
+</div>
+<div>
+<p class="text-xs text-black/60 dark:text-white/60">Next SIP due</p>
+<p class="font-semibold text-black dark:text-white">5 July · ₹5,000</p>
+<p class="text-xs text-black/80 dark:text-white/80">Nifty 50 Index Fund</p>
+</div>
+</a>
+<a class="flex-shrink-0 w-auto bg-gray-100 dark:bg-gray-800 rounded-lg p-3 flex items-center gap-3 shadow-sm hover:shadow-md transition-shadow" href="#">
+<div class="bg-green-500/20 p-2 rounded-full">
+<span class="material-symbols-outlined text-green-500">track_changes</span>
+</div>
+<div>
+<p class="text-xs text-black/60 dark:text-white/60">Goals Nudge</p>
+<p class="font-semibold text-black dark:text-white">Nike Jordans</p>
+<p class="text-xs text-green-600 dark:text-green-400 font-medium">₹1,200 to hit 50%</p>
+</div>
+</a>
+<a class="flex-shrink-0 w-auto bg-gray-100 dark:bg-gray-800 rounded-lg p-3 flex items-center gap-3 shadow-sm hover:shadow-md transition-shadow" href="#">
+<div class="bg-red-500/20 p-2 rounded-full">
+<span class="material-symbols-outlined text-red-500">emoji_events</span>
+</div>
+<div>
+<p class="text-xs text-black/60 dark:text-white/60">Rewards Teaser</p>
+<p class="font-semibold text-black dark:text-white">₹100 Swiggy Coupon</p>
+<p class="text-xs text-red-600 dark:text-red-400 font-medium">Unlocks in ₹1,200</p>
+</div>
+</a>
+</div>
+</section>
+<section class="mb-6">
+<h2 class="text-lg font-bold text-black dark:text-white mb-3">Product Tiles</h2>
+<div class="relative">
+<div class="flex overflow-x-auto gap-4 no-scrollbar pb-4 carousel-container" id="product-carousel">
+<a class="flex-shrink-0 w-[80%] carousel-item" href="#">
+<div class="bg-yellow-100 dark:bg-yellow-900/50 rounded-xl p-4 flex flex-col justify-between h-full">
+<div class="flex items-center gap-4 mb-3">
+<div class="bg-yellow-400 p-2 rounded-full">
+<span class="material-symbols-outlined text-yellow-900">savings</span>
+</div>
+<h3 class="text-lg font-bold text-yellow-900 dark:text-yellow-200">Digital Gold &amp; Silver</h3>
+</div>
+<p class="text-sm text-yellow-800 dark:text-yellow-300 mb-4 flex-grow">Your shiny new way to save &amp; grow wealth.</p>
+<button class="bg-yellow-400 text-yellow-900 font-bold py-2 px-4 rounded-lg text-sm w-full">Explore</button>
+</div>
+</a>
+<a class="flex-shrink-0 w-[80%] carousel-item" href="#">
+<div class="bg-blue-100 dark:bg-blue-900/50 rounded-xl p-4 flex flex-col justify-between h-full">
+<div class="flex items-center gap-4 mb-3">
+<div class="bg-blue-400 p-2 rounded-full">
+<span class="material-symbols-outlined text-blue-900">lock_clock</span>
+</div>
+<h3 class="text-lg font-bold text-blue-900 dark:text-blue-200">Fixed Deposits</h3>
+</div>
+<p class="text-sm text-blue-800 dark:text-blue-300 mb-4 flex-grow">Lock in high returns, hassle-free.</p>
+<button class="bg-blue-400 text-blue-900 font-bold py-2 px-4 rounded-lg text-sm w-full">Explore</button>
+</div>
+</a>
+<a class="flex-shrink-0 w-[80%] carousel-item" href="#">
+<div class="bg-purple-100 dark:bg-purple-900/50 rounded-xl p-4 flex flex-col justify-between h-full">
+<div class="flex items-center gap-4 mb-3">
+<div class="bg-purple-400 p-2 rounded-full">
+<span class="material-symbols-outlined text-purple-900">trending_up</span>
+</div>
+<h3 class="text-lg font-bold text-purple-900 dark:text-purple-200">Mutual Funds</h3>
+</div>
+<p class="text-sm text-purple-800 dark:text-purple-300 mb-4 flex-grow">Your journey to financial freedom starts here.</p>
+<button class="bg-purple-400 text-purple-900 font-bold py-2 px-4 rounded-lg text-sm w-full">Explore</button>
+</div>
+</a>
+</div>
+<div class="flex justify-center gap-2 mt-2" id="carousel-pagination">
+</div>
+</div>
+</section>
+<section class="mb-6">
+<h2 class="text-lg font-bold text-black dark:text-white mb-3">SIP Motivator</h2>
+<div class="flex overflow-x-auto gap-4 no-scrollbar pb-4 carousel-container">
+<div class="flex-shrink-0 w-[90%] bg-yellow-50 dark:bg-yellow-900/20 rounded-xl p-4 flex flex-col shadow-soft">
+<h3 class="font-bold text-lg text-yellow-900 dark:text-yellow-200">Gold SIP</h3>
+<p class="text-sm text-yellow-800 dark:text-yellow-300 mb-4">Small steps, big wins.</p>
+<div class="mb-4">
+<div class="flex justify-between items-center mb-1">
+<span class="text-sm text-black/60 dark:text-white/60">SIP Amount</span>
+<span class="font-bold text-black dark:text-white">₹500/month</span>
+</div>
+<input class="w-full h-2 bg-yellow-200 rounded-lg appearance-none cursor-pointer dark:bg-yellow-700" max="5000" min="100" step="100" type="range" value="500"/>
+</div>
+<div class="space-y-2 text-xs mb-4">
+<p class="font-medium text-black/80 dark:text-white/80">Projected Corpus:</p>
+<div class="flex justify-between items-center bg-white/50 dark:bg-black/10 p-2 rounded-md">
+<span class="text-black/60 dark:text-white/60">12 Months</span>
+<div class="text-right">
+<p class="text-green-600 dark:text-green-400 font-semibold">₹6,300 <span class="text-xs font-normal">(Opt)</span></p>
+<p class="text-black/80 dark:text-white/80">₹6,180 <span class="text-xs font-normal">(Base)</span></p>
+<p class="text-red-600 dark:text-red-400">₹6,060 <span class="text-xs font-normal">(Cons)</span></p>
+</div>
+</div>
+<div class="flex justify-between items-center bg-white/50 dark:bg-black/10 p-2 rounded-md">
+<span class="text-black/60 dark:text-white/60">36 Months</span>
+<div class="text-right">
+<p class="text-green-600 dark:text-green-400 font-semibold">₹20,500 <span class="text-xs font-normal">(Opt)</span></p>
+<p class="text-black/80 dark:text-white/80">₹19,300 <span class="text-xs font-normal">(Base)</span></p>
+<p class="text-red-600 dark:text-red-400">₹18,200 <span class="text-xs font-normal">(Cons)</span></p>
+</div>
+</div>
+<div class="flex justify-between items-center bg-white/50 dark:bg-black/10 p-2 rounded-md">
+<span class="text-black/60 dark:text-white/60">60 Months</span>
+<div class="text-right">
+<p class="text-green-600 dark:text-green-400 font-semibold">₹38,000 <span class="text-xs font-normal">(Opt)</span></p>
+<p class="text-black/80 dark:text-white/80">₹34,500 <span class="text-xs font-normal">(Base)</span></p>
+<p class="text-red-600 dark:text-red-400">₹31,000 <span class="text-xs font-normal">(Cons)</span></p>
+</div>
+</div>
+</div>
+<button class="mt-auto bg-yellow-400 text-yellow-900 font-bold py-2 px-4 rounded-lg text-sm w-full">Start SIP</button>
+</div>
+<div class="flex-shrink-0 w-[90%] bg-gray-100 dark:bg-gray-800/20 rounded-xl p-4 flex flex-col shadow-soft">
+<h3 class="font-bold text-lg text-gray-900 dark:text-gray-200">Silver SIP</h3>
+<p class="text-sm text-gray-700 dark:text-gray-300 mb-4">Your shiny path to wealth.</p>
+<div class="mb-4">
+<div class="flex justify-between items-center mb-1">
+<span class="text-sm text-black/60 dark:text-white/60">SIP Amount</span>
+<span class="font-bold text-black dark:text-white">₹500/month</span>
+</div>
+<input class="w-full h-2 bg-gray-300 rounded-lg appearance-none cursor-pointer dark:bg-gray-600" max="5000" min="100" step="100" type="range" value="500"/>
+</div>
+<div class="space-y-2 text-xs mb-4">
+<p class="font-medium text-black/80 dark:text-white/80">Projected Corpus:</p>
+<div class="flex justify-between items-center bg-white/50 dark:bg-black/10 p-2 rounded-md">
+<span class="text-black/60 dark:text-white/60">12 Months</span>
+<div class="text-right">
+<p class="text-green-600 dark:text-green-400 font-semibold">₹6,350 <span class="text-xs font-normal">(Opt)</span></p>
+<p class="text-black/80 dark:text-white/80">₹6,210 <span class="text-xs font-normal">(Base)</span></p>
+<p class="text-red-600 dark:text-red-400">₹6,090 <span class="text-xs font-normal">(Cons)</span></p>
+</div>
+</div>
+<div class="flex justify-between items-center bg-white/50 dark:bg-black/10 p-2 rounded-md">
+<span class="text-black/60 dark:text-white/60">36 Months</span>
+<div class="text-right">
+<p class="text-green-600 dark:text-green-400 font-semibold">₹21,000 <span class="text-xs font-normal">(Opt)</span></p>
+<p class="text-black/80 dark:text-white/80">₹19,700 <span class="text-xs font-normal">(Base)</span></p>
+<p class="text-red-600 dark:text-red-400">₹18,500 <span class="text-xs font-normal">(Cons)</span></p>
+</div>
+</div>
+<div class="flex justify-between items-center bg-white/50 dark:bg-black/10 p-2 rounded-md">
+<span class="text-black/60 dark:text-white/60">60 Months</span>
+<div class="text-right">
+<p class="text-green-600 dark:text-green-400 font-semibold">₹40,000 <span class="text-xs font-normal">(Opt)</span></p>
+<p class="text-black/80 dark:text-white/80">₹36,000 <span class="text-xs font-normal">(Base)</span></p>
+<p class="text-red-600 dark:text-red-400">₹32,000 <span class="text-xs font-normal">(Cons)</span></p>
+</div>
+</div>
+</div>
+<button class="mt-auto bg-gray-400 text-gray-900 font-bold py-2 px-4 rounded-lg text-sm w-full">Start SIP</button>
+</div>
+<div class="flex-shrink-0 w-[90%] bg-blue-50 dark:bg-blue-900/20 rounded-xl p-4 flex flex-col shadow-soft">
+<h3 class="font-bold text-lg text-blue-900 dark:text-blue-200">FD Ladder SIP</h3>
+<p class="text-sm text-blue-800 dark:text-blue-300 mb-4">Steady growth, secured returns.</p>
+<div class="mb-4">
+<div class="flex justify-between items-center mb-1">
+<span class="text-sm text-black/60 dark:text-white/60">SIP Amount</span>
+<span class="font-bold text-black dark:text-white">₹500/month</span>
+</div>
+<input class="w-full h-2 bg-blue-200 rounded-lg appearance-none cursor-pointer dark:bg-blue-700" max="5000" min="100" step="100" type="range" value="500"/>
+</div>
+<div class="space-y-2 text-xs mb-4">
+<p class="font-medium text-black/80 dark:text-white/80">Projected Corpus:</p>
+<div class="flex justify-between items-center bg-white/50 dark:bg-black/10 p-2 rounded-md">
+<span class="text-black/60 dark:text-white/60">12 Months</span>
+<div class="text-right">
+<p class="text-green-600 dark:text-green-400 font-semibold">₹6,250 <span class="text-xs font-normal">(Opt)</span></p>
+<p class="text-black/80 dark:text-white/80">₹6,200 <span class="text-xs font-normal">(Base)</span></p>
+<p class="text-red-600 dark:text-red-400">₹6,150 <span class="text-xs font-normal">(Cons)</span></p>
+</div>
+</div>
+<div class="flex justify-between items-center bg-white/50 dark:bg-black/10 p-2 rounded-md">
+<span class="text-black/60 dark:text-white/60">36 Months</span>
+<div class="text-right">
+<p class="text-green-600 dark:text-green-400 font-semibold">₹19,800 <span class="text-xs font-normal">(Opt)</span></p>
+<p class="text-black/80 dark:text-white/80">₹19,500 <span class="text-xs font-normal">(Base)</span></p>
+<p class="text-red-600 dark:text-red-400">₹19,200 <span class="text-xs font-normal">(Cons)</span></p>
+</div>
+</div>
+<div class="flex justify-between items-center bg-white/50 dark:bg-black/10 p-2 rounded-md">
+<span class="text-black/60 dark:text-white/60">60 Months</span>
+<div class="text-right">
+<p class="text-green-600 dark:text-green-400 font-semibold">₹35,000 <span class="text-xs font-normal">(Opt)</span></p>
+<p class="text-black/80 dark:text-white/80">₹34,000 <span class="text-xs font-normal">(Base)</span></p>
+<p class="text-red-600 dark:text-red-400">₹33,000 <span class="text-xs font-normal">(Cons)</span></p>
+</div>
+</div>
+</div>
+<button class="mt-auto bg-blue-400 text-blue-900 font-bold py-2 px-4 rounded-lg text-sm w-full">Start SIP</button>
+</div>
+<div class="flex-shrink-0 w-[90%] bg-purple-50 dark:bg-purple-900/20 rounded-xl p-4 flex flex-col shadow-soft">
+<h3 class="font-bold text-lg text-purple-900 dark:text-purple-200">Mutual Funds SIP</h3>
+<p class="text-sm text-purple-800 dark:text-purple-300 mb-4">Let your money work for you.</p>
+<div class="mb-4">
+<div class="flex justify-between items-center mb-1">
+<span class="text-sm text-black/60 dark:text-white/60">SIP Amount</span>
+<span class="font-bold text-black dark:text-white">₹500/month</span>
+</div>
+<input class="w-full h-2 bg-purple-200 rounded-lg appearance-none cursor-pointer dark:bg-purple-700" max="5000" min="100" step="100" type="range" value="500"/>
+</div>
+<div class="space-y-2 text-xs mb-4">
+<p class="font-medium text-black/80 dark:text-white/80">Projected Corpus:</p>
+<div class="flex justify-between items-center bg-white/50 dark:bg-black/10 p-2 rounded-md">
+<span class="text-black/60 dark:text-white/60">12 Months</span>
+<div class="text-right">
+<p class="text-green-600 dark:text-green-400 font-semibold">₹6,600 <span class="text-xs font-normal">(Opt)</span></p>
+<p class="text-black/80 dark:text-white/80">₹6,360 <span class="text-xs font-normal">(Base)</span></p>
+<p class="text-red-600 dark:text-red-400">₹6,000 <span class="text-xs font-normal">(Cons)</span></p>
+</div>
+</div>
+<div class="flex justify-between items-center bg-white/50 dark:bg-black/10 p-2 rounded-md">
+<span class="text-black/60 dark:text-white/60">36 Months</span>
+<div class="text-right">
+<p class="text-green-600 dark:text-green-400 font-semibold">₹24,000 <span class="text-xs font-normal">(Opt)</span></p>
+<p class="text-black/80 dark:text-white/80">₹21,500 <span class="text-xs font-normal">(Base)</span></p>
+<p class="text-red-600 dark:text-red-400">₹19,000 <span class="text-xs font-normal">(Cons)</span></p>
+</div>
+</div>
+<div class="flex justify-between items-center bg-white/50 dark:bg-black/10 p-2 rounded-md">
+<span class="text-black/60 dark:text-white/60">60 Months</span>
+<div class="text-right">
+<p class="text-green-600 dark:text-green-400 font-semibold">₹50,000 <span class="text-xs font-normal">(Opt)</span></p>
+<p class="text-black/80 dark:text-white/80">₹42,000 <span class="text-xs font-normal">(Base)</span></p>
+<p class="text-red-600 dark:text-red-400">₹34,000 <span class="text-xs font-normal">(Cons)</span></p>
+</div>
+</div>
+</div>
+<button class="mt-auto bg-purple-400 text-purple-900 font-bold py-2 px-4 rounded-lg text-sm w-full">Start SIP</button>
+</div>
+</div>
+</section>
+<section class="mb-6">
+<div class="flex justify-between items-center mb-3">
+<h2 class="text-lg font-bold text-black dark:text-white">Rate Trends</h2>
+<a class="text-sm font-medium text-primary hover:underline" href="#">See all trends</a>
+</div>
+<div class="grid grid-cols-3 gap-3">
+<a class="bg-background-light dark:bg-background-dark border border-gray-200 dark:border-gray-700 rounded-lg p-3 flex flex-col items-start shadow-sm hover:shadow-md transition-shadow" href="#">
+<h3 class="text-sm font-bold text-black dark:text-white mb-1">Gold/Silver</h3>
+<div class="text-xs text-black/80 dark:text-white/80">
+<p>Gold: ₹7,123/g</p>
+<div class="flex items-center text-green-500">
+<span class="material-symbols-outlined text-sm">arrow_drop_up</span>
+<span class="font-medium">+0.25%</span>
+</div>
+</div>
+<div class="text-xs text-black/80 dark:text-white/80 mt-1">
+<p>Silver: ₹83/g</p>
+<div class="flex items-center text-red-500">
+<span class="material-symbols-outlined text-sm">arrow_drop_down</span>
+<span class="font-medium">-0.10%</span>
+</div>
+</div>
+</a>
+<a class="bg-background-light dark:bg-background-dark border border-gray-200 dark:border-gray-700 rounded-lg p-3 flex flex-col items-start shadow-sm hover:shadow-md transition-shadow" href="#">
+<h3 class="text-sm font-bold text-black dark:text-white mb-1">FD</h3>
+<p class="text-xs text-black/80 dark:text-white/80 mb-1">Top Rate Today</p>
+<p class="text-lg font-bold text-green-500">Up to 7.6%</p>
+<div class="flex items-center text-green-500 text-xs">
+<span class="material-symbols-outlined text-sm">arrow_drop_up</span>
+<span class="font-medium">+0.1%</span>
+</div>
+</a>
+<a class="bg-background-light dark:bg-background-dark border border-gray-200 dark:border-gray-700 rounded-lg p-3 flex flex-col items-start shadow-sm hover:shadow-md transition-shadow" href="#">
+<h3 class="text-sm font-bold text-black dark:text-white mb-1">MF</h3>
+<p class="text-xs text-black/80 dark:text-white/80 mb-1">Nifty 50</p>
+<div class="flex items-center text-red-500 text-lg">
+<span class="material-symbols-outlined text-xl">arrow_drop_down</span>
+<span class="font-bold">-1.23%</span>
+</div>
+<p class="text-xs text-red-500 mt-1">1D Change</p>
+</a>
+</div>
+</section>
+</main>
+</div>
+<footer class="absolute bottom-0 left-0 right-0 bg-background-light/80 dark:bg-background-dark/80 backdrop-blur-sm border-t border-primary/20">
+<nav class="flex justify-around items-center px-2 pt-2 pb-4">
+<a class="flex flex-col items-center gap-1 text-primary w-1/5" href="#">
+<svg fill="currentColor" height="24" viewBox="0 0 256 256" width="24" xmlns="http://www.w3.org/2000/svg"><path d="M224,115.55V208a16,16,0,0,1-16,16H168a16,16,0,0,1-16-16V168a8,8,0,0,0-8-8H112a8,8,0,0,0-8,8v40a16,16,0,0,1-16,16H48a16,16,0,0,1-16-16V115.55a16,16,0,0,1,5.17-11.78l80-75.48.11-.11a16,16,0,0,1,21.53,0l.11.11,80,75.48A16,16,0,0,1,224,115.55Z"></path></svg>
+<span class="text-xs font-medium">Home</span>
+</a>
+<a class="flex flex-col items-center gap-1 text-black/60 dark:text-white/60 w-1/5" href="#">
+<svg fill="currentColor" height="24" viewBox="0 0 256 256" width="24" xmlns="http://www.w3.org/2000/svg"><path d="M232,208a8,8,0,0,1-8,8H32a8,8,0,0,1-8-8V48a8,8,0,0,1,16,0v94.37L90.73,98a8,8,0,0,1,10.07-.38l58.81,44.11L218.73,90a8,8,0,1,1,10.54,12l-64,56a8,8,0,0,1-10.07.38L96.39,114.29,40,163.63V200H224A8,8,0,0,1,232,208Z"></path></svg>
+<span class="text-xs font-medium">Invest</span>
+</a>
+<a class="flex flex-col items-center gap-1 text-black/60 dark:text-white/60 w-1/5" href="#">
+<svg fill="currentColor" height="24" viewBox="0 0 256 256" width="24" xmlns="http://www.w3.org/2000/svg"><path d="M216,56H176V48a24,24,0,0,0-24-24H104A24,24,0,0,0,80,48v8H40A16,16,0,0,0,24,72V200a16,16,0,0,0,16,16H216a16,16,0,0,0,16-16V72A16,16,0,0,0,216,56ZM96,48a8,8,0,0,1,8-8h48a8,8,0,0,1,8,8v8H96ZM216,72v41.61A184,184,0,0,1,128,136a184.07,184.07,0,0,1-88-22.38V72Zm0,128H40V131.64A200.19,200.19,0,0,0,128,152a200.25,200.25,0,0,0,88-20.37V200ZM104,112a8,8,0,0,1,8-8h32a8,8,0,0,1,0,16H112A8,8,0,0,1,104,112Z"></path></svg>
+<span class="text-xs font-medium">Portfolio</span>
+</a>
+<a class="flex flex-col items-center gap-1 text-black/60 dark:text-white/60 w-1/5" href="#">
+<svg fill="currentColor" height="24" viewBox="0 0 256 256" width="24" xmlns="http://www.w3.org/2000/svg"><path d="M229.66,218.34l-50.07-50.06a88.11,88.11,0,1,0-11.31,11.31l50.06,50.07a8,8,0,0,0,11.32-11.32ZM40,112a72,72,0,1,1,72,72A72.08,72.08,0,0,1,40,112Z"></path></svg>
+<span class="text-xs font-medium">Discover</span>
+</a>
+<a class="flex flex-col items-center gap-1 text-black/60 dark:text-white/60 w-1/5" href="#">
+<svg fill="currentColor" height="24" viewBox="0 0 256 256" width="24" xmlns="http://www.w3.org/2000/svg"><path d="M230.92,212c-15.23-26.33-38.7-45.21-66.09-54.16a72,72,0,1,0-73.66,0C63.78,166.78,40.31,185.66,25.08,212a8,8,0,1,0,13.85,8c18.84-32.56,52.14-52,89.07-52s70.23,19.44,89.07,52a8,8,0,1,0,13.85-8ZM72,96a56,56,0,1,1,56,56A56.06,56.06,0,0,1,72,96Z"></path></svg>
+<span class="text-xs font-medium">Profile</span>
+</a>
+</nav>
+</footer>
+</div>
+<script>
+    const carousel = document.getElementById('product-carousel');
+    const pagination = document.getElementById('carousel-pagination');
+    const items = carousel.querySelectorAll('.carousel-item');
+    const numItems = items.length;
+    for (let i = 0; i < numItems; i++) {
+      const dot = document.createElement('div');
+      dot.classList.add('pagination-dot');
+      pagination.appendChild(dot);
+    }
+    const dots = pagination.querySelectorAll('.pagination-dot');
+    if (dots.length > 0) {
+      dots[0].classList.add('active');
+    }
+    let observer = new IntersectionObserver((entries) => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting) {
+          const index = Array.from(items).indexOf(entry.target);
+          dots.forEach(dot => dot.classList.remove('active'));
+          if (dots[index]) {
+            dots[index].classList.add('active');
+          }
+        }
+      });
+    }, {
+      root: carousel,
+      threshold: 0.5,
+      rootMargin: '0px -10% 0px -10%',
+    });
+    items.forEach(item => {
+      observer.observe(item);
+    });
+  </script>
+
+</body></html>

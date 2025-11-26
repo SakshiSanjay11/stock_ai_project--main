@@ -1,0 +1,135 @@
+<!DOCTYPE html>
+<html class="dark" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<link crossorigin="" href="https://fonts.gstatic.com/" rel="preconnect"/>
+<link as="style" href="https://fonts.googleapis.com/css2?display=swap&amp;family=Inter%3Awght%40400%3B500%3B700%3B900&amp;family=Noto+Sans%3Awght%40400%3B500%3B700%3B900" onload="this.rel='stylesheet'" rel="stylesheet"/>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<script>
+    tailwind.config = {
+      darkMode: "class",
+      theme: {
+        extend: {
+          colors: {
+            "primary": "#06f9f9",
+            "background-light": "#f5f8f8",
+            "background-dark": "#0f2323",
+          },
+          fontFamily: {
+            "display": ["Inter"]
+          },
+          borderRadius: {
+            "DEFAULT": "1rem",
+            "lg": "2rem",
+            "xl": "3rem",
+            "full": "9999px"
+          },
+        },
+      },
+    }
+  </script>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined" rel="stylesheet"/>
+<title>ZINVEST Home</title>
+<style>
+    body {
+      min-height: max(884px, 100dvh);
+    }
+  </style>
+  </head>
+<body class="bg-background-light dark:bg-background-dark font-display">
+<div class="relative flex min-h-screen w-full flex-col justify-between">
+<div class="animate-pulse">
+<header class="flex items-center justify-between p-4 pb-2">
+<div class="w-12"></div>
+<h2 class="flex-1 text-center text-lg font-bold text-black dark:text-white">Home</h2>
+<div class="flex w-12 items-center justify-end">
+<div class="h-10 w-10 rounded-full bg-black/10 dark:bg-white/10"></div>
+</div>
+</header>
+<main class="space-y-4 p-4">
+<section>
+<h3 class="text-lg font-bold text-black dark:text-white mb-2">Portfolio</h3>
+<div class="flex items-center gap-4 rounded-lg bg-black/5 dark:bg-white/5 p-4">
+<div class="size-12 rounded-lg bg-black/10 dark:bg-white/10"></div>
+<div class="flex-1 space-y-2">
+<div class="h-4 w-3/4 rounded bg-black/10 dark:bg-white/10"></div>
+<div class="h-3 w-1/2 rounded bg-black/10 dark:bg-white/10"></div>
+</div>
+</div>
+</section>
+<section>
+<h3 class="text-lg font-bold text-black dark:text-white mb-2">Products</h3>
+<div class="space-y-2">
+<div class="flex items-center gap-4 rounded-lg bg-black/5 dark:bg-white/5 p-3">
+<div class="size-10 rounded-lg bg-black/10 dark:bg-white/10"></div>
+<div class="h-4 flex-1 rounded bg-black/10 dark:bg-white/10"></div>
+</div>
+<div class="flex items-center gap-4 rounded-lg bg-black/5 dark:bg-white/5 p-3">
+<div class="size-10 rounded-lg bg-black/10 dark:bg-white/10"></div>
+<div class="h-4 flex-1 rounded bg-black/10 dark:bg-white/10"></div>
+</div>
+<div class="flex items-center gap-4 rounded-lg bg-black/5 dark:bg-white/5 p-3">
+<div class="size-10 rounded-lg bg-black/10 dark:bg-white/10"></div>
+<div class="h-4 flex-1 rounded bg-black/10 dark:bg-white/10"></div>
+</div>
+</div>
+</section>
+<section>
+<h3 class="text-lg font-bold text-black dark:text-white mb-2">Rate Trends</h3>
+<div class="space-y-2">
+<div class="flex items-center gap-4 rounded-lg bg-black/5 dark:bg-white/5 p-3">
+<div class="size-10 rounded-lg bg-black/10 dark:bg-white/10"></div>
+<div class="h-4 flex-1 rounded bg-black/10 dark:bg-white/10"></div>
+</div>
+<div class="flex items-center gap-4 rounded-lg bg-black/5 dark:bg-white/5 p-3">
+<div class="size-10 rounded-lg bg-black/10 dark:bg-white/10"></div>
+<div class="h-4 flex-1 rounded bg-black/10 dark:bg-white/10"></div>
+</div>
+<div class="flex items-center gap-4 rounded-lg bg-black/5 dark:bg-white/5 p-3">
+<div class="size-10 rounded-lg bg-black/10 dark:bg-white/10"></div>
+<div class="h-4 flex-1 rounded bg-black/10 dark:bg-white/10"></div>
+</div>
+</div>
+</section>
+<section>
+<h3 class="text-lg font-bold text-black dark:text-white mb-2">SIP Motivator</h3>
+<div class="rounded-lg bg-black/5 dark:bg-white/5 p-4">
+<div class="flex items-start justify-between gap-4">
+<div class="flex-1 space-y-2">
+<div class="h-3 w-1/2 rounded bg-black/10 dark:bg-white/10"></div>
+<div class="h-4 w-3/4 rounded bg-black/10 dark:bg-white/10"></div>
+<div class="h-3 w-full rounded bg-black/10 dark:bg-white/10"></div>
+</div>
+<div class="aspect-square w-24 rounded-lg bg-black/10 dark:bg-white/10"></div>
+</div>
+</div>
+</section>
+</main>
+</div>
+<footer class="sticky bottom-0 border-t border-black/10 bg-background-light/80 pb-3 pt-2 backdrop-blur-sm dark:border-white/10 dark:bg-background-dark/80">
+<nav class="flex items-center justify-around px-2">
+<a class="flex flex-col items-center gap-1 p-2 text-primary" href="#">
+<span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 1, 'wght' 400, 'GRAD' 0, 'opsz' 24">home</span>
+<span class="text-xs font-medium">Home</span>
+</a>
+<a class="flex flex-col items-center gap-1 p-2 text-black/50 dark:text-white/50" href="#">
+<span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24">trending_up</span>
+<span class="text-xs font-medium">Portfolio</span>
+</a>
+<a class="flex flex-col items-center gap-1 p-2 text-black/50 dark:text-white/50" href="#">
+<span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24">groups</span>
+<span class="text-xs font-medium">Social</span>
+</a>
+<a class="flex flex-col items-center gap-1 p-2 text-black/50 dark:text-white/50" href="#">
+<span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24">chat_bubble</span>
+<span class="text-xs font-medium">Chat</span>
+</a>
+<a class="flex flex-col items-center gap-1 p-2 text-black/50 dark:text-white/50" href="#">
+<span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24">settings</span>
+<span class="text-xs font-medium">Settings</span>
+</a>
+</nav>
+</footer>
+</div>
+
+</body></html>

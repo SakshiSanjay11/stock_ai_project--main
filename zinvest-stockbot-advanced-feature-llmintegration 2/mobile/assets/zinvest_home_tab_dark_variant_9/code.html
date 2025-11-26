@@ -1,0 +1,441 @@
+<!DOCTYPE html>
+<html class="dark" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>ZINVEST Home</title>
+<link href="https://fonts.googleapis.com" rel="preconnect"/>
+<link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;700;900&amp;display=swap" rel="stylesheet"/>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    colors: {
+                        primary: "#06f9f9",
+                        "background-light": "#f5f8f8",
+                        "background-dark": "#0f2323",
+                    },
+                    fontFamily: {
+                        display: ["Inter"],
+                    },
+                    borderRadius: {
+                        DEFAULT: "0.5rem",
+                        lg: "1rem",
+                        xl: "1.5rem", // Changed from 1.5rem to 24px
+                        "2xl": "24px",
+                        full: "9999px",
+                    },
+                    boxShadow: {
+                        'soft': '0 4px 6px -1px rgba(0, 0, 0, 0.1), 0 2px 4px -2px rgba(0, 0, 0, 0.1)',
+                    }
+                },
+            },
+        };
+    </script>
+<style>
+        .sparkline {
+            -webkit-mask-image: linear-gradient(to left, transparent, black 20%);
+            mask-image: linear-gradient(to left, transparent, black 20%);
+        }
+        .snap-x {
+            scroll-snap-type: x mandatory;
+        }
+        .snap-center {
+            scroll-snap-align: center;
+        }
+        input[type="range"]::-webkit-slider-runnable-track {
+            background: #06f9f933;
+        }
+        input[type="range"]::-moz-range-track {
+            background: #06f9f933;
+        }
+        input[type="range"]::-webkit-slider-thumb {
+            -webkit-appearance: none;
+            appearance: none;
+            background: #06f9f9;
+            cursor: pointer;
+            border-radius: 9999px;
+        }
+        input[type="range"]::-moz-range-thumb {
+            background: #06f9f9;
+            cursor: pointer;
+            border-radius: 9999px;
+            border: none;
+        }
+    </style>
+<style>
+        body {
+            min-height: max(884px, 100dvh);
+        }
+    </style>
+<style>
+    body {
+      min-height: max(884px, 100dvh);
+    }
+  </style>
+  </head>
+<body class="bg-background-light dark:bg-background-dark font-display text-white">
+<div class="flex flex-col min-h-screen">
+<main class="flex-grow">
+<header class="p-4">
+<div class="flex items-center justify-between">
+<h1 class="text-2xl font-bold text-white/90 dark:text-white/90">Hey Abhijeet 👋</h1>
+<button class="p-2 rounded-full text-white/90 dark:text-white/90">
+<svg fill="currentColor" height="24" viewBox="0 0 256 256" width="24" xmlns="http://www.w3.org/2000/svg">
+<path d="M221.8,175.94C216.25,166.38,208,139.33,208,104a80,80,0,1,0-160,0c0,35.34-8.26,62.38-13.81,71.94A16,16,0,0,0,48,200H88.81a40,40,0,0,0,78.38,0H208a16,16,0,0,0,13.8-24.06ZM128,216a24,24,0,0,1-22.62-16h45.24A24,24,0,0,1,128,216ZM48,184c7.7-13.24,16-43.92,16-80a64,64,0,1,1,128,0c0,36.05,8.28,66.73,16,80Z"></path>
+</svg>
+</button>
+</div>
+</header>
+<section class="px-4 mb-3" x-data="{ showBanner: true }" x-show="showBanner" x-transition="">
+<div class="bg-primary/10 dark:bg-primary/20 rounded-2xl p-4 flex items-center justify-between gap-4 shadow-soft border border-primary/30">
+<div class="flex-1">
+<p class="text-sm text-white/90 dark:text-white/90">New: Book bank FDs in-app via Fixerra. <a class="font-semibold text-primary underline" href="#">Know more</a></p>
+</div>
+<button @click="showBanner = false" class="text-white/70 dark:text-white/60 hover:text-white">
+<svg class="h-5 w-5" fill="currentColor" viewBox="0 0 20 20" xmlns="http://www.w3.org/2000/svg">
+<path clip-rule="evenodd" d="M4.293 4.293a1 1 0 011.414 0L10 8.586l4.293-4.293a1 1 0 111.414 1.414L11.414 10l4.293 4.293a1 1 0 01-1.414 1.414L10 11.414l-4.293 4.293a1 1 0 01-1.414-1.414L8.586 10 4.293 5.707a1 1 0 010-1.414z" fill-rule="evenodd"></path>
+</svg>
+</button>
+</div>
+</section>
+<section class="px-4">
+<div class="bg-black/20 dark:bg-black/30 rounded-2xl p-4 flex flex-col gap-4 shadow-soft">
+<div class="flex items-start justify-between">
+<div class="flex flex-col">
+<span class="text-sm text-white/60 dark:text-white/50">Current Value</span>
+<span class="text-3xl font-bold text-white">₹54,910</span>
+</div>
+<div class="w-24 h-12 relative overflow-hidden">
+<svg class="absolute inset-0 w-full h-full text-primary sparkline" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 100 40">
+<path d="M 0 30 C 10 10, 20 10, 30 20 S 40 30, 50 25 S 60 15, 70 20 S 80 35, 90 30 S 100 10, 110 15"></path>
+</svg>
+</div>
+</div>
+<div class="flex items-center justify-between text-xs text-white/60 dark:text-white/50">
+<div class="flex flex-col">
+<span class="font-medium">P&amp;L</span>
+<span class="text-green-400 font-semibold">+₹2,610 (+5.0%)</span>
+</div>
+<div class="flex flex-col text-right">
+<span class="font-medium">XIRR</span>
+<span class="text-green-400 font-semibold">7.8%</span>
+</div>
+<div class="flex flex-col text-right">
+<span class="font-medium">Invested</span>
+<span class="text-white/80 dark:text-white/70 font-semibold">₹52,300</span>
+</div>
+</div>
+</div>
+</section>
+<section class="mt-7">
+<h2 class="text-xl font-bold px-4 mb-3 text-white/90 dark:text-white/90">Upcoming</h2>
+<div class="flex gap-3 px-4 overflow-x-auto pb-4 [-ms-scrollbar-style:none] [scrollbar-width:none] [&amp;::-webkit-scrollbar]:hidden snap-x">
+<a class="flex-shrink-0 w-[85%] bg-black/20 dark:bg-black/30 rounded-2xl p-4 flex flex-col gap-2 snap-center shadow-soft" href="#">
+<div class="flex items-center gap-3">
+<div class="w-10 h-10 rounded-full bg-primary/20 flex items-center justify-center">
+<svg class="w-6 h-6 text-primary" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+<path d="M8 7V3m8 4V3m-9 8h10M5 21h14a2 2 0 0 0 2-2V7a2 2 0 0 0-2-2H5a2 2 0 0 0-2 2v12a2 2 0 0 0 2 2z"></path>
+</svg>
+</div>
+<div>
+<p class="font-semibold text-white/90">Next SIP due</p>
+<p class="text-sm text-white/70">15 Apr - ₹500 - Gold</p>
+</div>
+</div>
+<div class="flex items-center justify-end">
+<span class="text-xs font-medium text-primary">View details</span>
+</div>
+</a>
+<a class="flex-shrink-0 w-[85%] bg-black/20 dark:bg-black/30 rounded-2xl p-4 flex flex-col gap-2 snap-center shadow-soft" href="#">
+<div class="flex items-center gap-3">
+<div class="w-10 h-10 rounded-full bg-primary/20 flex items-center justify-center">
+<svg class="w-6 h-6 text-primary" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+<path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"></path>
+</svg>
+</div>
+<div>
+<p class="font-semibold text-white/90">Goals nudge</p>
+<p class="text-sm text-white/70">Nike Jordans — ₹1,200 to hit 50%</p>
+</div>
+</div>
+<div class="flex items-center justify-end">
+<span class="text-xs font-medium text-primary">View goal</span>
+</div>
+</a>
+<a class="flex-shrink-0 w-[85%] bg-black/20 dark:bg-black/30 rounded-2xl p-4 flex flex-col gap-2 snap-center shadow-soft" href="#">
+<div class="flex items-center gap-3">
+<div class="w-10 h-10 rounded-full bg-primary/20 flex items-center justify-center">
+<svg class="w-6 h-6 text-primary" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+<path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"></path>
+<circle cx="12" cy="10" r="3"></circle>
+</svg>
+</div>
+<div>
+<p class="font-semibold text-white/90">Rewards teaser</p>
+<p class="text-sm text-white/70">₹100 Swiggy coupon in ₹1,200</p>
+</div>
+</div>
+<div class="flex items-center justify-end">
+<span class="text-xs font-medium text-primary">View rewards</span>
+</div>
+</a>
+</div>
+</section>
+<section class="mt-3">
+<div class="flex justify-between items-center px-4 mb-3">
+<div class="flex items-baseline gap-2">
+<h2 class="text-xl font-bold text-white/90 dark:text-white/90">Rate Trends</h2>
+<span class="text-[10px] text-white/50">Updated 2m ago</span>
+</div>
+<a class="text-sm font-semibold text-primary" href="#">See all trends</a>
+</div>
+<div class="flex gap-3 px-4 overflow-x-auto pb-4 [-ms-scrollbar-style:none] [scrollbar-width:none] [&amp;::-webkit-scrollbar]:hidden">
+<a class="flex-shrink-0 w-40 bg-black/20 dark:bg-black/30 rounded-2xl p-3 flex flex-col justify-between gap-2 shadow-soft" href="#">
+<h3 class="font-semibold text-white/90 text-sm">Gold/Silver</h3>
+<div>
+<div class="flex items-center justify-between">
+<span class="text-xs text-white/70">Gold</span>
+<span class="text-xs font-medium text-white">₹6,145/g</span>
+</div>
+<div class="flex items-center justify-between">
+<span class="text-xs text-white/70">Silver</span>
+<span class="text-xs font-medium text-white">₹74/g</span>
+</div>
+</div>
+<div class="flex flex-col gap-1 text-xs">
+<div class="flex items-center gap-1 text-green-400 font-semibold">
+<svg class="w-3 h-3" fill="currentColor" viewBox="0 0 20 20" xmlns="http://www.w3.org/2000/svg">
+<path clip-rule="evenodd" d="M10 17a.75.75 0 01-.75-.75V5.612L6.03 8.83a.75.75 0 01-1.06-1.06l4.25-4.25a.75.75 0 011.06 0l4.25 4.25a.75.75 0 11-1.06 1.06L10.75 5.612V16.25A.75.75 0 0110 17z" fill-rule="evenodd"></path>
+</svg>
+<span>+0.8%</span>
+</div>
+<div class="flex items-center gap-1 text-red-400 font-semibold">
+<svg class="w-3 h-3" fill="currentColor" viewBox="0 0 20 20" xmlns="http://www.w3.org/2000/svg">
+<path clip-rule="evenodd" d="M10 3a.75.75 0 01.75.75v10.638l3.22-3.22a.75.75 0 111.06 1.06l-4.25 4.25a.75.75 0 01-1.06 0l-4.25-4.25a.75.75 0 111.06-1.06L9.25 14.388V3.75A.75.75 0 0110 3z" fill-rule="evenodd"></path>
+</svg>
+<span>-0.3%</span>
+</div>
+</div>
+</a>
+<a class="flex-shrink-0 w-40 bg-black/20 dark:bg-black/30 rounded-2xl p-3 flex flex-col justify-between gap-2 shadow-soft" href="#">
+<h3 class="font-semibold text-white/90 text-sm">FD</h3>
+<div>
+<p class="text-xs text-white/70">Top FD rate today</p>
+<p class="text-2xl font-bold text-primary mt-1">Up to 7.6%</p>
+</div>
+<div class="text-xs text-white/60">p.a.</div>
+</a>
+<a class="flex-shrink-0 w-40 bg-black/20 dark:bg-black/30 rounded-2xl p-3 flex flex-col justify-between gap-2 shadow-soft" href="#">
+<h3 class="font-semibold text-white/90 text-sm">MF</h3>
+<div>
+<p class="text-xs text-white/70">Nifty 50</p>
+<p class="text-lg font-bold text-white mt-1">22,186.25</p>
+</div>
+<div class="flex items-center gap-1 text-green-400 text-xs font-semibold">
+<svg class="w-3 h-3" fill="currentColor" viewBox="0 0 20 20" xmlns="http://www.w3.org/2000/svg">
+<path clip-rule="evenodd" d="M10 17a.75.75 0 01-.75-.75V5.612L6.03 8.83a.75.75 0 01-1.06-1.06l4.25-4.25a.75.75 0 011.06 0l4.25 4.25a.75.75 0 11-1.06 1.06L10.75 5.612V16.25A.75.75 0 0110 17z" fill-rule="evenodd"></path>
+</svg>
+<span>+0.4% (1D)</span>
+</div>
+</a>
+</div>
+</section>
+<section class="mt-7 px-4">
+<h2 class="text-xl font-bold mb-3 text-white/90 dark:text-white/90">Quick Actions</h2>
+<div class="grid grid-cols-4 gap-4">
+<a class="flex flex-col items-center gap-2 text-center" href="#">
+<div class="w-14 h-14 rounded-full bg-black/20 dark:bg-black/30 flex items-center justify-center">
+<svg class="w-7 h-7 text-primary" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+<line x1="12" x2="12" y1="5" y2="19"></line>
+<line x1="5" x2="19" y1="12" y2="12"></line>
+</svg>
+</div>
+<span class="text-xs font-medium text-white/80">Start SIP</span>
+</a>
+<a class="flex flex-col items-center gap-2 text-center" href="#">
+<div class="w-14 h-14 rounded-full bg-black/20 dark:bg-black/30 flex items-center justify-center">
+<svg class="w-7 h-7 text-primary" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+<path d="M12 20v-6m0-6V2m6 10H6"></path>
+<path d="M17 12a5 5 0 0 1-5 5 5 5 0 0 1-5-5 5 5 0 0 1 5-5 5 5 0 0 1 5 5z"></path>
+</svg>
+</div>
+<span class="text-xs font-medium text-white/80">Top-up</span>
+</a>
+<a class="flex flex-col items-center gap-2 text-center" href="#">
+<div class="w-14 h-14 rounded-full bg-black/20 dark:bg-black/30 flex items-center justify-center">
+<svg class="w-7 h-7 text-primary" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+<path d="M18 20L6 8l6-6 6 6-6 6"></path>
+<path d="M6 20l12-12"></path>
+</svg>
+</div>
+<span class="text-xs font-medium text-white/80">Compare</span>
+</a>
+<a class="flex flex-col items-center gap-2 text-center" href="#">
+<div class="w-14 h-14 rounded-full bg-black/20 dark:bg-black/30 flex items-center justify-center">
+<svg class="w-7 h-7 text-primary" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+<path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z"></path>
+<path d="M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z"></path>
+</svg>
+</div>
+<span class="text-xs font-medium text-white/80">Learn 2-min</span>
+</a>
+</div>
+</section>
+<section class="mt-7" x-data="{ compareDrawerOpen: false }">
+<h2 class="text-xl font-bold px-4 mb-3 text-white/90 dark:text-white/90">SIP Motivator</h2>
+<p class="text-white/70 px-4 mb-3 text-sm">Small steps, big wins. See how your money can grow! (Sample data)</p>
+<div class="relative">
+<div class="flex gap-3 px-4 overflow-x-auto pb-4 [-ms-scrollbar-style:none] [scrollbar-width:none] [&amp;::-webkit-scrollbar]:hidden snap-x">
+<div class="flex-shrink-0 w-[85%] bg-black/20 dark:bg-black/30 rounded-2xl p-4 flex flex-col gap-4 snap-center shadow-soft">
+<h3 class="font-bold text-white text-lg">Digital Gold SIP</h3>
+<div>
+<div class="flex justify-between items-center mb-2">
+<span class="text-sm text-white/70">SIP Amount</span>
+<span class="text-lg font-bold text-primary">₹1000/month</span>
+</div>
+<input class="w-full h-2 bg-primary/20 rounded-full appearance-none cursor-pointer accent-primary" max="5000" min="100" step="100" type="range" value="1000"/>
+<div class="flex justify-between text-xs text-white/50 mt-1">
+<span>₹100</span>
+<span>₹5000</span>
+</div>
+</div>
+<div class="border-t border-white/10 pt-4">
+<p class="text-sm font-semibold text-white/90 mb-3">Projected Corpus (5 Years)</p>
+<div class="space-y-2 text-sm">
+<div class="flex justify-between items-center">
+<span class="inline-flex items-center gap-1.5"><span class="w-2 h-2 rounded-full bg-red-400"></span>Conservative</span>
+<span class="font-bold text-white/90">₹68k</span>
+</div>
+<div class="flex justify-between items-center">
+<span class="inline-flex items-center gap-1.5"><span class="w-2 h-2 rounded-full bg-yellow-400"></span>Base</span>
+<span class="font-bold text-white/90">₹75k</span>
+</div>
+<div class="flex justify-between items-center">
+<span class="inline-flex items-center gap-1.5"><span class="w-2 h-2 rounded-full bg-green-400"></span>Optimistic</span>
+<span class="font-bold text-white/90">₹85k</span>
+</div>
+</div>
+</div>
+<button class="w-full bg-primary text-background-dark font-bold py-2.5 rounded-lg text-sm">Start SIP</button>
+</div>
+<div class="flex-shrink-0 w-[85%] bg-black/20 dark:bg-black/30 rounded-2xl p-4 flex flex-col gap-4 snap-center shadow-soft">
+<h3 class="font-bold text-white text-lg">Silver SIP</h3>
+<div>
+<div class="flex justify-between items-center mb-2">
+<span class="text-sm text-white/70">SIP Amount</span>
+<span class="text-lg font-bold text-primary">₹1000/month</span>
+</div>
+<input class="w-full h-2 bg-primary/20 rounded-full appearance-none cursor-pointer accent-primary" max="5000" min="100" step="100" type="range" value="1000"/>
+<div class="flex justify-between text-xs text-white/50 mt-1">
+<span>₹100</span>
+<span>₹5000</span>
+</div>
+</div>
+<div class="border-t border-white/10 pt-4">
+<p class="text-sm font-semibold text-white/90 mb-3">Projected Corpus (5 Years)</p>
+<div class="space-y-2 text-sm">
+<div class="flex justify-between items-center">
+<span class="inline-flex items-center gap-1.5"><span class="w-2 h-2 rounded-full bg-red-400"></span>Conservative</span>
+<span class="font-bold text-white/90">₹66k</span>
+</div>
+<div class="flex justify-between items-center">
+<span class="inline-flex items-center gap-1.5"><span class="w-2 h-2 rounded-full bg-yellow-400"></span>Base</span>
+<span class="font-bold text-white/90">₹72k</span>
+</div>
+<div class="flex justify-between items-center">
+<span class="inline-flex items-center gap-1.5"><span class="w-2 h-2 rounded-full bg-green-400"></span>Optimistic</span>
+<span class="font-bold text-white/90">₹82k</span>
+</div>
+</div>
+</div>
+<button class="w-full bg-primary text-background-dark font-bold py-2.5 rounded-lg text-sm">Start SIP</button>
+</div>
+<div class="flex-shrink-0 w-[85%] bg-black/20 dark:bg-black/30 rounded-2xl p-4 flex flex-col gap-4 snap-center shadow-soft">
+<div class="flex justify-between items-start">
+<h3 class="font-bold text-white text-lg">Mutual Fund SIP</h3>
+<button @click="compareDrawerOpen = true" class="bg-primary/20 text-primary text-xs font-semibold px-3 py-1 rounded-full">Compare</button>
+</div>
+<div>
+<div class="flex justify-between items-center mb-2">
+<span class="text-sm text-white/70">SIP Amount</span>
+<span class="text-lg font-bold text-primary">₹1000/month</span>
+</div>
+<input class="w-full h-2 bg-primary/20 rounded-full appearance-none cursor-pointer accent-primary" max="5000" min="100" step="100" type="range" value="1000"/>
+<div class="flex justify-between text-xs text-white/50 mt-1">
+<span>₹100</span>
+<span>₹5000</span>
+</div>
+</div>
+<div class="border-t border-white/10 pt-4">
+<p class="text-sm font-semibold text-white/90 mb-3">Projected Corpus (5 Years)</p>
+<div class="space-y-2 text-sm">
+<div class="flex justify-between items-center">
+<span class="inline-flex items-center gap-1.5"><span class="w-2 h-2 rounded-full bg-red-400"></span>Conservative</span>
+<span class="font-bold text-white/90">₹72k</span>
+</div>
+<div class="flex justify-between items-center">
+<span class="inline-flex items-center gap-1.5"><span class="w-2 h-2 rounded-full bg-yellow-400"></span>Base</span>
+<span class="font-bold text-white/90">₹85k</span>
+</div>
+<div class="flex justify-between items-center">
+<span class="inline-flex items-center gap-1.5"><span class="w-2 h-2 rounded-full bg-green-400"></span>Optimistic</span>
+<span class="font-bold text-white/90">₹1.1L</span>
+</div>
+</div>
+</div>
+<button class="w-full bg-primary text-background-dark font-bold py-2.5 rounded-lg text-sm">Start SIP</button>
+</div>
+</div>
+</div>
+<div @click.away="compareDrawerOpen = false" class="fixed inset-0 bg-black/50 z-40" style="display: none;" x-show="compareDrawerOpen" x-transition:enter="ease-out duration-300" x-transition:enter-end="opacity-100" x-transition:enter-start="opacity-0" x-transition:leave="ease-in duration-200" x-transition:leave-end="opacity-0" x-transition:leave-start="opacity-100"></div>
+<div class="fixed bottom-0 left-0 right-0 bg-background-dark border-t border-white/10 rounded-t-2xl p-4 z-50 transform transition-transform duration-300 ease-out" style="display: none;" x-show="compareDrawerOpen" x-transition:enter="transform ease-out duration-300" x-transition:enter-end="translate-y-0" x-transition:enter-start="translate-y-full" x-transition:leave="transform ease-in duration-200" x-transition:leave-end="translate-y-full" x-transition:leave-start="translate-y-0">
+<div class="flex justify-between items-center mb-4">
+<h3 class="text-lg font-bold text-white">Compare Funds</h3>
+<button @click="compareDrawerOpen = false" class="text-white/60">×</button>
+</div>
+<p class="text-sm text-white/70">Comparison drawer content goes here.</p>
+</div>
+</section>
+</main>
+<footer class="sticky bottom-0 bg-background-light/80 dark:bg-background-dark/80 backdrop-blur-lg border-t border-white/10 dark:border-white/10 mt-7">
+<nav class="flex justify-around items-center pt-2 pb-safe">
+<a class="flex flex-col items-center gap-1 text-primary" href="#">
+<svg fill="currentColor" height="24" viewBox="0 0 256 256" width="24" xmlns="http://www.w3.org/2000/svg">
+<path d="M224,115.55V208a16,16,0,0,1-16,16H168a16,16,0,0,1-16-16V168a8,8,0,0,0-8-8H112a8,8,0,0,0-8,8v40a16,16,0,0,1-16,16H48a16,16,0,0,1-16-16V115.55a16,16,0,0,1,5.17-11.78l80-75.48.11-.11a16,16,0,0,1,21.53,0,1.14,1.14,0,0,0,.11.11l80,75.48A16,16,0,0,1,224,115.55Z"></path>
+</svg>
+<span class="text-xs font-medium">Home</span>
+</a>
+<a class="flex flex-col items-center gap-1 text-white/50 dark:text-white/40" href="#">
+<svg fill="currentColor" height="24" viewBox="0 0 256 256" width="24" xmlns="http://www.w3.org/2000/svg">
+<path d="M232,208a8,8,0,0,1-8,8H32a8,8,0,0,1-8-8V48a8,8,0,0,1,16,0v94.37L90.73,98a8,8,0,0,1,10.07-.38l58.81,44.11L218.73,90a8,8,0,1,1,10.54,12l-64,56a8,8,0,0,1-10.07.38L96.39,114.29,40,163.63V200H224A8,8,0,0,1,232,208Z"></path>
+</svg>
+<span class="text-xs font-medium">Invest</span>
+</a>
+<a class="flex flex-col items-center gap-1 text-white/50 dark:text-white/40" href="#">
+<svg fill="currentColor" height="24" viewBox="0 0 256 256" width="24" xmlns="http://www.w3.org/2000/svg">
+<path d="M216,56H176V48a24,24,0,0,0-24-24H104A24,24,0,0,0,80,48v8H40A16,16,0,0,0,24,72V200a16,16,0,0,0,16,16H216a16,16,0,0,0,16-16V72A16,16,0,0,0,216,56ZM96,48a8,8,0,0,1,8-8h48a8,8,0,0,1,8,8v8H96ZM216,72v41.61A184,184,0,0,1,128,136a184.07,184.07,0,0,1-88-22.38V72Zm0,128H40V131.64A200.19,200.19,0,0,0,128,152a200.25,200.25,0,0,0,88-20.37V200ZM104,112a8,8,0,0,1,8-8h32a8,8,0,0,1,0,16H112A8,8,0,0,1,104,112Z"></path>
+</svg>
+<span class="text-xs font-medium">Portfolio</span>
+</a>
+<a class="flex flex-col items-center gap-1 text-white/50 dark:text-white/40" href="#">
+<svg fill="currentColor" height="24" viewBox="0 0 256 256" width="24" xmlns="http://www.w3.org/2000/svg">
+<path d="M229.66,218.34l-50.07-50.06a88.11,88.11,0,1,0-11.31,11.31l50.06,50.07a8,8,0,0,0,11.32-11.32ZM40,112a72,72,0,1,1,72,72A72.08,72.08,0,0,1,40,112Z"></path>
+</svg>
+<span class="text-xs font-medium">Discover</span>
+</a>
+<a class="flex flex-col items-center gap-1 text-white/50 dark:text-white/40" href="#">
+<svg fill="currentColor" height="24" viewBox="0 0 256 256" width="24" xmlns="http://www.w3.org/2000/svg">
+<path d="M230.92,212c-15.23-26.33-38.7-45.21-66.09-54.16a72,72,0,1,0-73.66,0C63.78,166.78,40.31,185.66,25.08,212a8,8,0,1,0,13.85,8c18.84-32.56,52.14-52,89.07-52s70.23,19.44,89.07,52a8,8,0,1,0,13.85-8ZM72,96a56,56,0,1,1,56,56A56.06,56.06,0,0,1,72,96Z"></path>
+</svg>
+<span class="text-xs font-medium">Profile</span>
+</a>
+</nav>
+<div class="h-safe-bottom"></div>
+</footer>
+</div>
+<script defer="" src="https://cdn.jsdelivr.net/gh/alpinejs/alpine@v2.x.x/dist/alpine.min.js"></script>
+
+</body></html>
